@@ -1,0 +1,60 @@
+# Production-style local deployment (for FUTURE use — you can run without Docker
+# for dev; see "Run locally without Docker" in DEPLOYMENT.md).
+#
+#   docker compose up --build
+#
+# Topology (docs/01): Nginx terminates HTTP and reverse-proxies "/" → frontend
+# and "/api" → backend. Backend talks to PostgreSQL. Backend runs Alembic
+# migrations on start, then Uvicorn.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: backtester
+      POSTGRES_PASSWORD: backtester
+      POSTGRES_DB: backtester
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U backtester"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    environment:
+      ENVIRONMENT: production
+      DEBUG: "false"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-prod}
+      DATABASE_URL: postgresql+asyncpg://backtester:backtester@db:5432/backtester
+      CORS_ORIGINS: http://localhost
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "8000"
+
+  frontend:
+    build: ./frontend
+    environment:
+      NEXT_PUBLIC_API_URL: /api/v1
+      BACKEND_ORIGIN: http://backend:8000
+    depends_on:
+      - backend
+    expose:
+      - "3000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  db_data:

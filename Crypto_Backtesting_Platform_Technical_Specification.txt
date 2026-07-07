@@ -1,0 +1,139 @@
+Crypto Backtesting Platform - Technical Specification
+
+Project Goal Build a web-based crypto backtesting platform where traders
+can test strategies using historical market data without risking real
+money. The platform should be fast, scalable, and easy to maintain.
+
+Frontend
+
+Framework: - Next.js (React)
+
+Why Next.js: - Fast page loading - Server-side rendering for SEO - App
+Router - TypeScript support - API integration - Optimized production
+builds
+
+UI Technologies: - React - TypeScript - Tailwind CSS - React Hook Form -
+Axios - Chart.js or Recharts - TanStack Query
+
+Pages: - Landing Page - Login/Register - Dashboard - Strategy Builder -
+Backtesting - Charts - Reports - Settings - Billing - Admin Panel
+
+Components: - Navigation - Sidebar - Candlestick Chart - Indicator
+Panel - Strategy Form - Results Table - Trade History - Portfolio
+Cards - Performance Charts
+
+Backend
+
+Framework: FastAPI (Python)
+
+Why FastAPI: - High performance - Async support - Automatic Swagger
+documentation - JWT authentication - Easy integration with Python
+financial libraries
+
+Responsibilities: - Authentication - Historical data management -
+Strategy execution - Indicator calculations - Report generation -
+Subscription management - REST API
+
+Authentication: - JWT Access Token - Refresh Token - Password hashing -
+Email verification
+
+Database
+
+SQLite for development.
+
+Tables: - users - subscriptions - strategies - indicators - assets -
+historical_prices - backtests - trades - reports
+
+Later production migration: - PostgreSQL
+
+ORM: - SQLAlchemy
+
+Migration: - Alembic
+
+Market Data
+
+Sources may include: - Binance - Bybit - OKX
+
+Store: - OHLCV candles - Volume - Timestamp
+
+Supported Timeframes: 1m 5m 15m 1h 4h 1d
+
+Backtesting Engine
+
+Process: 1. Load historical candles. 2. Apply indicators. 3. Execute
+entry rules. 4. Execute exit rules. 5. Calculate fees and slippage. 6.
+Generate statistics. 7. Save results.
+
+Technical Indicators
+
+-   SMA
+-   EMA
+-   RSI
+-   MACD
+-   Bollinger Bands
+-   ATR
+-   VWAP
+-   Stochastic RSI
+
+Charts
+
+Use lightweight interactive charts to display: - Candlesticks - Buy/Sell
+markers - Equity curve - Drawdown - Indicator overlays
+
+Reports
+
+Display: - Total Return - Net Profit - Win Rate - Loss Rate - Sharpe
+Ratio - Profit Factor - Maximum Drawdown - Average Trade - Number of
+Trades
+
+Export: - PDF - CSV - JSON
+
+API Structure
+
+/api/auth /api/users /api/strategies /api/backtests /api/reports
+/api/assets /api/indicators
+
+Folder Structure
+
+Frontend: src/ components/ app/ hooks/ services/ types/ utils/
+
+Backend: app/ api/ models/ schemas/ services/ core/ database/ utils/
+
+Security
+
+-   HTTPS
+-   JWT
+-   Password hashing
+-   Input validation
+-   Rate limiting
+-   CORS
+-   Secure headers
+
+Deployment
+
+Frontend: Vercel
+
+Backend: Docker + FastAPI + Uvicorn
+
+Reverse Proxy: Nginx
+
+Future Features
+
+-   Paper Trading
+-   Live Trading
+-   Portfolio Tracking
+-   Notifications
+-   Strategy Marketplace
+-   Team Accounts
+-   Mobile App
+
+Claude AI Development Instructions
+
+Build the project using clean architecture with reusable components. Use
+Next.js and TypeScript for the frontend. Build REST APIs with FastAPI.
+Store development data in SQLite using SQLAlchemy ORM and Alembic
+migrations. Separate business logic from API routes. Write modular code,
+add validation with Pydantic, use JWT authentication, and document APIs
+automatically. Ensure responsive UI, reusable React components, and
+clean folder organization. Write maintainable, production-ready code
+with comments and follow best practices.

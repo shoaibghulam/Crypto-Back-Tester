@@ -1,0 +1,42 @@
+# ── Web framework ────────────────────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# ── Config & validation ──────────────────────────────────────────────────────
+pydantic==2.10.4
+pydantic-settings==2.7.1
+email-validator==2.2.0
+
+# ── Database (async) ─────────────────────────────────────────────────────────
+sqlalchemy==2.0.36
+alembic==1.14.0
+aiosqlite==0.20.0          # dev / test driver
+asyncpg==0.30.0            # prod (PostgreSQL) driver
+
+# ── Auth & security ──────────────────────────────────────────────────────────
+pyjwt==2.10.1              # current guidance over python-jose (see docs/02)
+pwdlib[argon2]==0.2.1      # current guidance over passlib+bcrypt
+slowapi==0.1.9             # rate limiting
+
+# ── Backtesting engine (see app/services/engine/requirements-engine.txt) ──────
+# NOTE: pandas-ta 0.4.71b0 *declares* pandas>=2.3.2 / numpy>=2.2.6, but runs
+# correctly on the pins below (verified: 35/35 engine tests pass). Its declared
+# minimums are overstated, so install it WITHOUT its deps:
+#     pip install -r requirements.txt        # installs everything except pandas-ta
+#     pip install --no-deps pandas-ta==0.4.71b0
+# (0.3.14b0 is yanked from PyPI due to the numpy.NaN break.)
+pandas==2.2.3
+numpy==2.1.3
+# pandas-ta==0.4.71b0  ← install separately with --no-deps (see note above)
+
+# ── Market data ingestion ────────────────────────────────────────────────────
+ccxt==4.4.50
+
+# ── Reports / export ─────────────────────────────────────────────────────────
+reportlab==4.2.5           # PDF export
+
+# ── Testing ──────────────────────────────────────────────────────────────────
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1

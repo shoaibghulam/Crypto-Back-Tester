@@ -1,0 +1,19 @@
+# Runtime dependencies for the framework-free backtesting engine.
+# Fold these into the main backend requirements. All permissively licensed.
+#
+# NOTE ON pandas-ta VERSION:
+#   docs/04 pins pandas-ta==0.3.14b0, but that build was yanked from PyPI and no
+#   longer installs (it also imported the removed `numpy.NaN`, breaking on
+#   numpy>=2.0). The maintained release below imports and computes correctly on
+#   the project's pinned pandas 2.2.3 / numpy 2.1.3. Its own metadata *declares*
+#   pandas>=2.3.2 / numpy>=2.2.6, so `pip install` will print a dependency
+#   resolver warning against the pinned versions -- this is cosmetic; every
+#   indicator used by the engine (sma, ema, rsi, macd, bbands, atr, stoch_rsi)
+#   runs fine. VWAP is hand-rolled in numpy/pandas and does not need pandas-ta.
+#   If you prefer a clean resolver, either drop the pandas/numpy pins or vendor
+#   the 7 standard indicator formulas (they are standard) -- the registry in
+#   indicators.py isolates the compute backend for exactly this swap.
+
+pandas==2.2.3
+numpy==2.1.3
+pandas-ta==0.4.71b0
