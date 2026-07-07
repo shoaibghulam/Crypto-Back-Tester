@@ -30,7 +30,6 @@ Web platform for testing crypto trading strategies against historical market dat
 ```
 backend/    FastAPI app — api/ services/ (incl. framework-free engine/) models/ schemas/ + Alembic + tests
 frontend/   Next.js app — app/ components/ hooks/ services/ types/ lib/
-docs/       Architecture & design reference (00-overview → 05-data-and-database)
 nginx/      Reverse-proxy config for the Docker deployment
 docker-compose.yml   Production-style stack (Postgres + backend + frontend + Nginx)
 DEPLOYMENT.md        How to run locally and with Docker
@@ -58,7 +57,7 @@ cp .env.example .env.local
 npm run dev                                          # http://localhost:3000
 ```
 
-Full instructions (including Docker) in [DEPLOYMENT.md](DEPLOYMENT.md). Design decisions in [docs/00-overview.md](docs/00-overview.md).
+Full instructions (including Docker) in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Testing
 
